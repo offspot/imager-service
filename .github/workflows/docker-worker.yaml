@@ -13,17 +13,12 @@ on:
 jobs:
   manager:
     name: Deploy Worker Image
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v3.4.0
-      - name: Publish Docker Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: offspot/imager-worker
-          on-master: latest
-          restrict-to: offspot/imager-service
-          context: workers
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: github.repository == 'offspot/imager-service'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: offspot/imager-worker
+      context: workers
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
