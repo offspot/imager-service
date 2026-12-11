@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.11-slim-bookworm
+FROM docker.io/library/python:3.13-slim-bookworm
 LABEL org.opencontainers.image.source=https://github.com/offspot/imager-service
 
 ARG GIT_REV
@@ -29,17 +29,17 @@ RUN echo "TARGETPLATFORM: $TARGETPLATFORM" && \
     && python3 -m venv /app/status-env
 
 # install uwsgi from source to be able to build the http plugin (outside venv)
-RUN curl -L -O https://files.pythonhosted.org/packages/a7/4e/c4d5559b3504bb65175a759392b03cac04b8771e9a9b14811adf1151f02f/uwsgi-2.0.22.tar.gz \
-    && tar xf uwsgi-2.0.22.tar.gz \
-    && cd uwsgi-2.0.22 \
+RUN curl -L -O https://files.pythonhosted.org/packages/9f/49/2f57640e889ba509fd1fae10cccec1b58972a07c2724486efba94c5ea448/uwsgi-2.0.31.tar.gz \
+    && tar xf uwsgi-2.0.31.tar.gz \
+    && cd uwsgi-2.0.31 \
     && python uwsgiconfig.py --build \
     && python uwsgiconfig.py -p plugins/http \
     && python uwsgiconfig.py -p plugins/python \
     && mkdir -p /usr/local/lib/uwsgi \
-    && cp -v /uwsgi-2.0.22/*_plugin.so /usr/local/lib/uwsgi/ \
+    && cp -v /uwsgi-2.0.31/*_plugin.so /usr/local/lib/uwsgi/ \
     && pip install . \
     && cd - \
-    && rm -rf /uwsgi-2.0.22
+    && rm -rf /uwsgi-2.0.31
 
 # install main setup: supervisor, which launches uwsgi and caddy
 COPY uwsgi.ini /etc/uwsgi/uwsgi.ini

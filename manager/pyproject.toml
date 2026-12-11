@@ -8,13 +8,13 @@ authors = [
   { name = "Kiwix", email = "dev@kiwix.org" },
 ]
 keywords = ["kiwix", "imager", "manager"]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 description = "Kiwix Imager Service UI"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
   "Django==5.0.14",
@@ -84,7 +84,7 @@ features = ["dev"]
 features = ["scripts", "test"]
 
 [[tool.hatch.envs.test.matrix]]
-python = ["3.11"]
+python = ["3.13"]
 
 [tool.hatch.envs.test.scripts]
 run = "inv test --args '{args}'"
@@ -115,10 +115,10 @@ all = "inv checkall --args '{args}'"
 
 [tool.black]
 line-length = 88
-target-version = ['py311']
+target-version = ['py313']
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py313"
 line-length = 88
 src = ["manager/"]
 lint.select = [
@@ -241,6 +241,6 @@ exclude_lines = [
 include = ["manager", "tests", "tasks.py"]
 exclude = [".env/**", ".venv/**"]
 extraPaths = ["manager"]
-pythonVersion = "3.11"
+pythonVersion = "3.13"
 typeCheckingMode="basic"
 reportImplicitStringConcatenation = false
