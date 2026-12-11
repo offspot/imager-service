@@ -18,8 +18,6 @@ classifiers = [
 ]
 dependencies = [
   "Django==5.0.14",
-  # aparently used (but not pulled) by urllib3 via requests
-  "six==1.17.0",
   "requests==2.34.2",
   "werkzeug>=3.0.6",
   "iso639-lang==2.6.3",
