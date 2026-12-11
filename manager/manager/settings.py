@@ -223,8 +223,8 @@ LANGUAGES = [
     ("fr", _lz("French")),
 ]
 
-BASE_IMAGE_URL = os.getenv("BASE_IMAGE_URL", "https://drive.hotspot.kiwix.org/base/offspot-base-arm64-1.4.2.img")
-BASE_IMAGE_ROOTFS_SIZE = int(os.getenv("BASE_IMAGE_ROOTFS_SIZE", "3716153344"))
+BASE_IMAGE_URL = os.getenv("BASE_IMAGE_URL", "https://drive.hotspot.kiwix.org/base/offspot-base-arm64-1.5.1.img")
+BASE_IMAGE_ROOTFS_SIZE = int(os.getenv("BASE_IMAGE_ROOTFS_SIZE", "3774873600"))
 OFFSPOT_TLD = os.getenv("OFFSPOT_TLD", "hotspot")
 WIFI_PROFILE = os.getenv("WIFI_PROFILE", WIFI_PROFILES[0])
 # should utilmately be supported by offspot-config
@@ -266,7 +266,6 @@ KIWIX_READERS = [
 BETA_FEATURES = {
     # "dashboard-1.4": "Dashboard 1.4 UI with separate Downloads and Readers option",
     # "image-creator-1.0": "Image-creator 1.0 with aria2 downloader",
-    "nov-update": "New base-image and content-filter"
 }
 
 

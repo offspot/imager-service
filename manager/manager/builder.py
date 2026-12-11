@@ -130,11 +130,6 @@ def prepare_builder_for(config: Configuration | ConfigLike) -> ConfigBuilder:
         source=settings.BASE_IMAGE_URL,
         rootfs_size=settings.BASE_IMAGE_ROOTFS_SIZE,
     )
-    if "nov-update" in config.beta_features:
-        base = BaseConfig(
-            source="https://drive.hotspot.kiwix.org/base/offspot-base-arm64-1.5.1.img",
-            rootfs_size=3774873600,
-        )
     builder = ConfigBuilder(
         base=base,
         name=str(config.ssid),
@@ -238,8 +233,7 @@ def prepare_builder_for(config: Configuration | ConfigLike) -> ConfigBuilder:
     if config.content_metrics:
         builder.add_metrics()
 
-    if "nov-update" in config.beta_features:
-        builder.add_contentfilter()
+    builder.add_contentfilter()
 
     # post-config updates for [beta features]
     if not config.has_any_beta:
