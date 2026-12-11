@@ -11,30 +11,29 @@ keywords = ["kiwix", "imager", "manager"]
 requires-python = ">=3.11"
 description = "Kiwix Imager Service UI"
 readme = "README.md"
-license = {text = "GPL-3.0-or-later"}
+license = "GPL-3.0-or-later"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
-    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
 ]
 dependencies = [
   "Django==5.0.14",
-  "requests==2.32.4",
+  "requests==2.34.2",
   "werkzeug>=3.0.6",
   "iso639-lang==2.6.3",
-  "xmltodict==0.13.0", # offspot-config blocking 0.14.2
-  "Babel==2.17.0",
-  "phonenumbers==9.0.19",
-  "Pillow==11.1.0",
-  "pycountry==24.6.1",
+  "xmltodict==01.0.4", # offspot-config blocking 0.14.2
+  "babel==2.18.0",
+  "phonenumbers==9.0.43",
+  "pillow==13.0.0",
+  "pycountry==26.2.16",
   "python-magic==0.4.27",
   "humanfriendly==10.0",
-  "ansi2html==1.9.2",
-  "mysqlclient==2.2.7",
-  "offspot-config==2.10.5",
+  "ansi2html==1.9.5",
+  "mysqlclient==2.3.2",
+  "offspot-config==2.12.1",
   # "offspot-config@git+https://github.com/offspot/offspot-config#egg=main",
-  "PyYAML==6.0.1",  # offspot-config blocking 6.0.2
-  "python-dateutil==2.9.0.post0",
+  "pyyaml==6.0.3",
+  "python-dateutil==4.0.0",
 ]
 dynamic = ["version"]
 
