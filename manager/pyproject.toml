@@ -30,7 +30,7 @@ dependencies = [
   "humanfriendly==10.0",
   "ansi2html==1.9.5",
   "mysqlclient==2.3.2",
-  "offspot-config==2.12.1",
+  "offspot-config==2.12.2",
   # "offspot-config@git+https://github.com/offspot/offspot-config#egg=main",
   "pyyaml==6.0.3",
   "python-dateutil==4.0.0",

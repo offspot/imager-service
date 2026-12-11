@@ -238,6 +238,9 @@ def prepare_builder_for(config: Configuration | ConfigLike) -> ConfigBuilder:
     if config.content_metrics:
         builder.add_metrics()
 
+    if "nov-update" in config.beta_features:
+        builder.add_contentfilter()
+
     # post-config updates for [beta features]
     if not config.has_any_beta:
         return builder
