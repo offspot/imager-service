@@ -132,7 +132,7 @@ def prepare_builder_for(config: Configuration | ConfigLike) -> ConfigBuilder:
     )
     if "nov-update" in config.beta_features:
         base = BaseConfig(
-            source="https://s3.eu-central-1.wasabisys.com/it-offspot-base-branches/offspot-base-arm64-2ca0b6b.img",
+            source="https://drive.hotspot.kiwix.org/base/offspot-base-arm64-1.5.1.img",
             rootfs_size=3774873600,
         )
     builder = ConfigBuilder(
