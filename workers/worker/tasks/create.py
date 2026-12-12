@@ -258,48 +258,46 @@ class CreateTask(threading.Thread):
         uploader_logger = logging.getLogger("uploader_log")
         uploader_logger.propagate = True
         uploader_logger.setLevel(logging.DEBUG)
-        uploader_logger.addHandler(logging.StreamHandler(stream=uploader_log))
+        log_handler = logging.StreamHandler(stream=uploader_log)
+        uploader_logger.addHandler(log_handler)
 
-        delete_after = max([2, self.task["media_duration"]])
-
-        # first build torrent with expected sources
-        self.build_torrent_file(uploader_logger)
-
-        # then upload torrent file to all sources
-        torrent_upload_succeeded = upload_succeeded = self.upload_file_to_dest(
-            uploader_logger, file_path=self.torrent_path, delete_after=delete_after
-        )
-        if not torrent_upload_succeeded:
-            self.logger.error("Failed to upload torrent file")
-
-        # then delete torrent file
+        upload_succeeded = False
         try:
-            self.logger.info("removing torrent file: {}".format(self.torrent_path.name))
-            self.torrent_path.unlink(missing_ok=True)
-        except Exception as exp:
-            self.logger.error("Unable to remove torrent file: {}".format(exp))
-            self.logger.exception(exp)
+            delete_after = max([2, self.task["media_duration"]])
 
-        if torrent_upload_succeeded:
-            # then upload image files to all sources
-            upload_succeeded = self.upload_file_to_dest(
-                uploader_logger, file_path=self.img_path, delete_after=delete_after
+            # first build torrent with expected sources
+            self.build_torrent_file(uploader_logger)
+
+            # then upload torrent file to all sources
+            torrent_upload_succeeded = self.upload_file_to_dest(
+                uploader_logger, file_path=self.torrent_path, delete_after=delete_after
             )
+            if not torrent_upload_succeeded:
+                self.logger.error("Failed to upload torrent file")
+            else:
+                # then upload image files to all sources
+                upload_succeeded = self.upload_file_to_dest(
+                    uploader_logger, file_path=self.img_path, delete_after=delete_after
+                )
+        finally:
+            for label, path in (
+                ("torrent", self.torrent_path),
+                ("image", self.img_path),
+            ):
+                try:
+                    self.logger.info(f"removing {label} file: {path.name}")
+                    path.unlink(missing_ok=True)
+                except Exception as exp:
+                    self.logger.error(f"Unable to remove {label} file: {exp}")
+                    self.logger.exception(exp)
 
-            # remove image
+            uploader_logger.removeHandler(log_handler)
+            self.logger.info("collecting uploader log")
             try:
-                self.logger.info("removing image file: {}".format(self.img_path.name))
-                self.img_path.unlink()
-            except Exception as exp:
-                self.logger.error("Unable to remove image file: {}".format(exp))
-                self.logger.exception(exp)
-
-        self.logger.info("collecting uploader log")
-        try:
-            self.logs["uploader_log"] = uploader_log.getvalue()
-            uploader_log.close()
-        except Exception as exc:
-            self.logger.error(f"Failed to collect logs: {exc}")
+                self.logs["uploader_log"] = uploader_log.getvalue()
+                uploader_log.close()
+            except Exception as exc:
+                self.logger.error(f"Failed to collect logs: {exc}")
 
         if not upload_succeeded:
             raise subprocess.SubprocessError("File upload failed")
