@@ -22,13 +22,15 @@
 .form-signin .form-control:focus {
   z-index: 2;
 }
-.form-signin input[type="text"] {
+.form-signin input[name="username"] {
   margin-bottom: -1px;
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
 }
-.form-signin input[type="password"] {
+.form-signin .password-toggle-wrapper {
   margin-bottom: 10px;
+}
+.form-signin .password-toggle-wrapper .form-control {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
@@ -50,7 +52,10 @@
 <input type="text" class="form-control" value="{{ form.username.value|default_if_none:"" }}" placeholder="{{ form.username.label }}" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}" required autofocus>
 <label for="{{ form.password.id_for_label }}" class="sr-only">{{ form.password.label }}</label>
 {{ form.password.errors }}
-<input type="password" id="inputPassword" class="form-control" placeholder="{{ form.password.label }}" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"  required>
+<div class="password-toggle-wrapper">
+    <input type="password" class="form-control" placeholder="{{ form.password.label }}" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}" required>
+    {% include "_password_toggle.html" %}
+</div>
 <input type="hidden" name="next" value="{{ next }}" />
 <button class="btn btn-lg btn-primary btn-block" type="submit">{% blocktrans context "Sign In Button" %}Sign in{% endblocktrans %}</button>
 <hr />

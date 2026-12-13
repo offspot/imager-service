@@ -90,6 +90,33 @@
 		.step-links a { color: var(--highlight-color); }
 
 		{% block css %}{% endblock %}
+		.password-toggle-wrapper {
+			position: relative;
+		}
+		.password-toggle-wrapper input.form-control {
+			padding-right: 2.5rem;
+		}
+		.password-toggle-wrapper input::-ms-reveal,
+		.password-toggle-wrapper input::-ms-clear {
+			display: none;
+		}
+		.password-toggle-btn {
+			position: absolute;
+			top: 50%;
+			right: 0.75rem;
+			transform: translateY(-50%);
+			z-index: 3;
+			border: 0;
+			background: transparent;
+			padding: 0;
+			color: var(--subtext-color);
+			cursor: pointer;
+			line-height: 1;
+		}
+		.password-toggle-btn:focus {
+			outline: none;
+			color: var(--highlight-color);
+		}
 	</style>
     <script type="text/javascript">
       var _paq = window._paq || [];
@@ -177,6 +204,23 @@
 				  rootSelector: '[data-toggle=confirmation]',
 				  singleton: true,
 				});
+    		$(".password-toggle-btn").on("click", function () {
+    			const $btn = $(this);
+    			const $input = $btn.closest(".password-toggle-wrapper").find("input").first();
+    			if (!$input.length) {
+    				return;
+    			}
+    			const show = $input.attr("type") === "password";
+    			$input.attr("type", show ? "text" : "password");
+    			$btn.find("i")
+    				.toggleClass("fa-eye", !show)
+    				.toggleClass("fa-eye-slash", show);
+    			const label = show ? $btn.attr("data-hide-label") : $btn.attr("data-show-label");
+    			$btn.attr("aria-pressed", String(show));
+    			if (label) {
+    				$btn.attr("aria-label", label).attr("title", label);
+    			}
+    		});
   		{% block javascript %}{% endblock %}
 		});
 	</script>
